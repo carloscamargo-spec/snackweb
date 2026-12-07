@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import MediaWithFallback from './MediaWithFallback';
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
 
-function useLiveCount(base: number, interval = 2400) {
+function useLiveCount(base: number, locale: string, interval = 2400) {
   const [count, setCount] = useState(base);
   useEffect(() => {
     const id = setInterval(() => {
@@ -9,11 +11,28 @@ function useLiveCount(base: number, interval = 2400) {
     }, interval);
     return () => clearInterval(id);
   }, [interval]);
-  return count.toLocaleString('es-CO');
+  return count.toLocaleString(locale);
 }
 
+const COPY: Record<Lang, { tag: string; num: string; headline: JSX.Element; body: string }> = {
+  es: {
+    tag: 'En vivo desde la rotación de usuarios',
+    num: '01 — El Problema',
+    headline: <>las casas de apuestas no tienen <em>clientes fieles.</em></>,
+    body: 'Tienen usuarios en rotación. Las cuotas y los bonos ya no diferencian: son commodity. Cuando todos ofrecen lo mismo, la única ventaja sostenible es el contenido que tu marca crea.',
+  },
+  en: {
+    tag: 'Live from the user churn',
+    num: '01 — The Problem',
+    headline: <>betting operators don’t have <em>loyal customers.</em></>,
+    body: 'They have users in rotation. Odds and bonuses no longer differentiate: they’re a commodity. When everyone offers the same thing, the only sustainable advantage is the content your brand creates.',
+  },
+};
+
 export default function Problem() {
-  const count = useLiveCount(148_432);
+  const lang = useLang();
+  const t = COPY[lang];
+  const count = useLiveCount(148_432, lang === 'es' ? 'es-CO' : 'en-US');
 
   return (
     <section id="problema" className="problem">
@@ -27,18 +46,13 @@ export default function Problem() {
       <div className="problem-content">
         <div className="problem-tag reveal">
           <span className="dot" />
-          En vivo desde la rotación de usuarios
+          {t.tag}
           <span className="problem-count">{count}</span>
         </div>
         <div className="problem-bottom">
-          <div className="problem-num reveal">01 — El Problema</div>
-          <h2 className="problem-headline reveal delay-1">
-            las casas de apuestas no tienen <em>clientes fieles.</em>
-          </h2>
-          <p className="problem-body reveal delay-2">
-            Tienen usuarios en rotación. Las cuotas y los bonos ya no diferencian: son commodity.
-            Cuando todos ofrecen lo mismo, la única ventaja sostenible es el contenido que tu marca crea.
-          </p>
+          <div className="problem-num reveal">{t.num}</div>
+          <h2 className="problem-headline reveal delay-1">{t.headline}</h2>
+          <p className="problem-body reveal delay-2">{t.body}</p>
         </div>
       </div>
     </section>

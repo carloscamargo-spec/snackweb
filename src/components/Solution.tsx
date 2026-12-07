@@ -1,42 +1,70 @@
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
+
+interface SolutionCopy {
+  eyebrow: string;
+  title: JSX.Element;
+  sub: string;
+  steps: JSX.Element[];
+  quote: JSX.Element;
+  quoteMeta: string;
+}
+
+const COPY: Record<Lang, SolutionCopy> = {
+  es: {
+    eyebrow: 'La solución',
+    title: <>el <em>orden</em><br />importa.</>,
+    sub: 'y casi todos lo invierten.',
+    steps: [
+      <>primero <em>entretenimiento.</em></>,
+      <>luego <em>marketing.</em></>,
+      <>al final, <em>conversión.</em></>,
+    ],
+    quote: <>La marca no interrumpe la historia —{' '}<strong>es la historia.</strong></>,
+    quoteMeta: '— Tesis 04 / Vol. IV',
+  },
+  en: {
+    eyebrow: 'The solution',
+    title: <>the <em>order</em><br />matters.</>,
+    sub: 'and almost everyone gets it backwards.',
+    steps: [
+      <>first, <em>entertainment.</em></>,
+      <>then, <em>marketing.</em></>,
+      <>last, <em>conversion.</em></>,
+    ],
+    quote: <>The brand doesn’t interrupt the story —{' '}<strong>it is the story.</strong></>,
+    quoteMeta: '— Thesis 04 / Vol. IV',
+  },
+};
+
 export default function Solution() {
+  const lang = useLang();
+  const t = COPY[lang];
+
   return (
     <section className="section solution">
       <div className="solution-inner">
         <div className="sol-eyebrow reveal">
           <span className="sol-num">04</span>
-          <span>La solución</span>
+          <span>{t.eyebrow}</span>
         </div>
 
-        <h2 className="sol-title reveal delay-1">
-          el <em>orden</em><br />
-          importa.
-        </h2>
+        <h2 className="sol-title reveal delay-1">{t.title}</h2>
 
-        <p className="sol-sub reveal delay-2">
-          y casi todos lo invierten.
-        </p>
+        <p className="sol-sub reveal delay-2">{t.sub}</p>
 
         <div className="sol-steps">
-          <div className="sol-step reveal delay-2">
-            <span className="sol-step-num">01</span>
-            <span className="sol-step-label">primero <em>entretenimiento.</em></span>
-          </div>
-          <div className="sol-step reveal delay-3">
-            <span className="sol-step-num">02</span>
-            <span className="sol-step-label">luego <em>marketing.</em></span>
-          </div>
-          <div className="sol-step reveal sol-delay-4">
-            <span className="sol-step-num">03</span>
-            <span className="sol-step-label">al final, <em>conversión.</em></span>
-          </div>
+          {t.steps.map((label, i) => (
+            <div key={i} className={`sol-step reveal ${i === 0 ? 'delay-2' : i === 1 ? 'delay-3' : 'sol-delay-4'}`}>
+              <span className="sol-step-num">{String(i + 1).padStart(2, '0')}</span>
+              <span className="sol-step-label">{label}</span>
+            </div>
+          ))}
         </div>
 
         <div className="sol-quote reveal sol-delay-5">
-          <p>
-            La marca no interrumpe la historia —{' '}
-            <strong>es la historia.</strong>
-          </p>
-          <span className="sol-quote-meta">— Tesis 04 / Vol. IV</span>
+          <p>{t.quote}</p>
+          <span className="sol-quote-meta">{t.quoteMeta}</span>
         </div>
       </div>
     </section>
