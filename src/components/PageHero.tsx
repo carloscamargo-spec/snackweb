@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useLang } from '../i18n';
 
 interface Crumb {
   label: string;
@@ -18,13 +19,14 @@ interface PageHeroProps {
 // Subpage version of the home hero: same vignette, display type and meta row,
 // with a still image instead of the looping video.
 export default function PageHero({ image, imagePosition = 'center', crumbs, label, title, tagline, meta = [] }: PageHeroProps) {
+  const lang = useLang();
   return (
     <section id="top" className="hero page-hero">
       <img className="hero-video" src={image} alt="" style={{ objectPosition: imagePosition }}/>
       <div className="hero-vignette" />
 
       <div className="hero-content">
-        <nav className="page-crumbs" aria-label="Migas de pan">
+        <nav className="page-crumbs" aria-label={lang === 'es' ? 'Migas de pan' : 'Breadcrumbs'}>
           {crumbs.map((c, i) => (
             <span key={c.label}>
               {i > 0 && <span className="sep" aria-hidden="true">/</span>}

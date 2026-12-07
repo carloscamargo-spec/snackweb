@@ -1,17 +1,19 @@
 import { CASE_STUDIES, findCaseStudy } from './data/caseStudies';
 import { MARKETS, findMarket } from './data/markets';
+import type { Lang } from './i18n';
+import { LANGS, DEFAULT_LANG } from './i18n';
 import type { CaseStudy, CaseVideo, Market } from './types';
 
 export const SITE_URL = 'https://snackandsoda.co';
 const ORG_ID = `${SITE_URL}/#organization`;
 
 export type Route =
-  | { kind: 'home'; path: '/' }
-  | { kind: 'cases'; path: '/casos/' }
-  | { kind: 'case'; path: string; study: CaseStudy }
-  | { kind: 'markets'; path: '/mercados/' }
-  | { kind: 'market'; path: string; market: Market }
-  | { kind: 'not-found'; path: string };
+  | { kind: 'home'; path: string; lang: Lang }
+  | { kind: 'cases'; path: string; lang: Lang }
+  | { kind: 'case'; path: string; lang: Lang; study: CaseStudy }
+  | { kind: 'markets'; path: string; lang: Lang }
+  | { kind: 'market'; path: string; lang: Lang; market: Market }
+  | { kind: 'not-found'; path: string; lang: Lang };
 
 export interface PageMeta {
   title: string;
@@ -21,42 +23,101 @@ export interface PageMeta {
   jsonLd: object[];
 }
 
+/** Per-page head data the prerenderer applies to every route, meta or not. */
+export interface HeadExtras {
+  htmlLang: Lang;
+  ogLocale: string;
+  /** hreflang alternates for this page, plus x-default (the Spanish URL). */
+  alternates: { hreflang: string; href: string }[];
+}
+
 // Netlify serves folder pages at their trailing-slash URL (and 301s the bare one),
 // so every internal link, canonical and sitemap entry uses the trailing slash.
-export const CASES_PATH = '/casos/';
-export const casePath = (slug: string): string => `/casos/${slug}/`;
-export const MARKETS_PATH = '/mercados/';
-export const marketPath = (slug: string): string => `/mercados/${slug}/`;
+// English lives under /en/ with translated section segments (/en/cases/, /en/markets/);
+// case and market slugs stay identical in both languages so mapping is 1:1.
+const SEGMENTS: Record<Lang, { cases: string; markets: string }> = {
+  es: { cases: 'casos', markets: 'mercados' },
+  en: { cases: 'cases', markets: 'markets' },
+};
+
+export const homePath = (lang: Lang): string => (lang === 'es' ? '/' : '/en/');
+export const casesPath = (lang: Lang): string =>
+  lang === 'es' ? `/${SEGMENTS.es.cases}/` : `/en/${SEGMENTS.en.cases}/`;
+export const casePath = (slug: string, lang: Lang): string => `${casesPath(lang)}${slug}/`;
+export const marketsPath = (lang: Lang): string =>
+  lang === 'es' ? `/${SEGMENTS.es.markets}/` : `/en/${SEGMENTS.en.markets}/`;
+export const marketPath = (slug: string, lang: Lang): string => `${marketsPath(lang)}${slug}/`;
 
 // Every URL the build prerenders, in sitemap order.
-export const PRERENDER_PATHS: string[] = [
-  '/',
-  CASES_PATH,
-  ...CASE_STUDIES.map((c) => casePath(c.slug)),
-  MARKETS_PATH,
-  ...MARKETS.map((m) => marketPath(m.slug)),
+const pathsFor = (lang: Lang): string[] => [
+  homePath(lang),
+  casesPath(lang),
+  ...CASE_STUDIES.map((c) => casePath(c.slug, lang)),
+  marketsPath(lang),
+  ...MARKETS.map((m) => marketPath(m.slug, lang)),
 ];
+export const PRERENDER_PATHS: string[] = [...pathsFor('es'), ...pathsFor('en')];
 
 export function resolveRoute(pathname: string): Route {
-  const path = pathname.replace(/\/+$/, '') || '/';
-  if (path === '/') return { kind: 'home', path: '/' };
-  if (path === '/casos') return { kind: 'cases', path: CASES_PATH };
-  if (path === '/mercados') return { kind: 'markets', path: MARKETS_PATH };
-  const caseMatch = path.match(/^\/casos\/([a-z0-9-]+)$/);
+  let path = pathname.replace(/\/+$/, '') || '/';
+
+  let lang: Lang = DEFAULT_LANG;
+  if (path === '/en' || path.startsWith('/en/')) {
+    lang = 'en';
+    path = path.slice(3) || '/';
+  }
+  const seg = SEGMENTS[lang];
+
+  if (path === '/') return { kind: 'home', path: homePath(lang), lang };
+  if (path === `/${seg.cases}`) return { kind: 'cases', path: casesPath(lang), lang };
+  if (path === `/${seg.markets}`) return { kind: 'markets', path: marketsPath(lang), lang };
+
+  const caseMatch = path.match(new RegExp(`^/${seg.cases}/([a-z0-9-]+)$`));
   const study = caseMatch ? findCaseStudy(caseMatch[1]) : undefined;
-  if (study) return { kind: 'case', path, study };
-  const marketMatch = path.match(/^\/mercados\/([a-z0-9-]+)$/);
+  if (study) return { kind: 'case', path: casePath(study.slug, lang), lang, study };
+
+  const marketMatch = path.match(new RegExp(`^/${seg.markets}/([a-z0-9-]+)$`));
   const market = marketMatch ? findMarket(marketMatch[1]) : undefined;
-  if (market) return { kind: 'market', path, market };
-  return { kind: 'not-found', path };
+  if (market) return { kind: 'market', path: marketPath(market.slug, lang), lang, market };
+
+  return { kind: 'not-found', path: pathname, lang };
+}
+
+/** The same page in the given language — used by the switcher, the banner and hreflang. */
+export function pathInLang(route: Route, lang: Lang): string {
+  switch (route.kind) {
+    case 'cases':
+      return casesPath(lang);
+    case 'case':
+      return casePath(route.study.slug, lang);
+    case 'markets':
+      return marketsPath(lang);
+    case 'market':
+      return marketPath(route.market.slug, lang);
+    default:
+      return homePath(lang);
+  }
+}
+
+export function headExtrasFor(pathname: string): HeadExtras {
+  const route = resolveRoute(pathname);
+  const alternates = [
+    ...LANGS.map((l) => ({ hreflang: l, href: `${SITE_URL}${pathInLang(route, l)}` })),
+    { hreflang: 'x-default', href: `${SITE_URL}${pathInLang(route, 'es')}` },
+  ];
+  return {
+    htmlLang: route.lang,
+    ogLocale: route.lang === 'es' ? 'es_CO' : 'en_US',
+    alternates,
+  };
 }
 
 const isoDuration = (sec: number): string => `PT${Math.floor(sec / 60)}M${sec % 60}S`;
 
-const videoObject = (v: CaseVideo, study: CaseStudy) => ({
+const videoObject = (v: CaseVideo, study: CaseStudy, lang: Lang) => ({
   '@type': 'VideoObject',
   name: v.name,
-  description: `${study.shortTitle}: ${study.summary}`,
+  description: `${study.shortTitle[lang]}: ${study.summary[lang]}`,
   thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
   uploadDate: v.uploadDate,
   duration: isoDuration(v.durationSec),
@@ -75,71 +136,99 @@ const breadcrumbs = (items: { name: string; path: string }[]) => ({
   })),
 });
 
-// Home keeps the head written in index.html; other pages get their own.
+const CRUMB_HOME: Record<Lang, string> = { es: 'Inicio', en: 'Home' };
+const CRUMB_CASES: Record<Lang, string> = { es: 'Casos', en: 'Case studies' };
+const CRUMB_MARKETS: Record<Lang, string> = { es: 'Mercados', en: 'Markets' };
+
+// The Spanish home keeps the head written in index.html; every other page
+// (the English home included) gets its own.
 export function metaFor(route: Route): PageMeta | null {
-  if (route.kind === 'home' || route.kind === 'not-found') return null;
+  const { lang } = route;
+  if (route.kind === 'not-found') return null;
+  if (route.kind === 'home' && lang === 'es') return null;
+
+  if (route.kind === 'home') {
+    return {
+      title: 'Advertising agency for betting operators & iGaming in LATAM | Snack & Soda',
+      description:
+        'Content and advertising agency for betting operators, iGaming and entertainment in Latin America. Campaigns for Wplay, YaJuego and LUKA.',
+      canonical: `${SITE_URL}${homePath('en')}`,
+      ogType: 'website',
+      jsonLd: [],
+    };
+  }
 
   if (route.kind === 'cases') {
+    const es = lang === 'es';
     return {
-      title: 'Casos de éxito: publicidad para casas de apuestas | Snack & Soda',
-      description:
-        'Campañas de publicidad y contenido para Wplay, YaJuego y LUKA: casos de nuestra agencia para casas de apuestas e iGaming en Colombia y LATAM.',
-      canonical: `${SITE_URL}${CASES_PATH}`,
+      title: es
+        ? 'Casos de éxito: publicidad para casas de apuestas | Snack & Soda'
+        : 'Case studies: advertising for betting operators | Snack & Soda',
+      description: es
+        ? 'Campañas de publicidad y contenido para Wplay, YaJuego y LUKA: casos de nuestra agencia para casas de apuestas e iGaming en Colombia y LATAM.'
+        : 'Advertising and content campaigns for Wplay, YaJuego and LUKA: case studies from our agency for betting operators and iGaming in Colombia and LATAM.',
+      canonical: `${SITE_URL}${casesPath(lang)}`,
       ogType: 'website',
       jsonLd: [
         {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Casos de éxito de Snack & Soda',
-          url: `${SITE_URL}${CASES_PATH}`,
-          inLanguage: 'es',
+          name: es ? 'Casos de éxito de Snack & Soda' : 'Snack & Soda case studies',
+          url: `${SITE_URL}${casesPath(lang)}`,
+          inLanguage: lang,
           publisher: { '@id': ORG_ID },
           mainEntity: {
             '@type': 'ItemList',
             itemListElement: CASE_STUDIES.map((c, i) => ({
               '@type': 'ListItem',
               position: i + 1,
-              url: `${SITE_URL}${casePath(c.slug)}`,
-              name: c.title,
+              url: `${SITE_URL}${casePath(c.slug, lang)}`,
+              name: c.title[lang],
             })),
           },
         },
         breadcrumbs([
-          { name: 'Inicio', path: '/' },
-          { name: 'Casos', path: CASES_PATH },
+          { name: CRUMB_HOME[lang], path: homePath(lang) },
+          { name: CRUMB_CASES[lang], path: casesPath(lang) },
         ]),
       ],
     };
   }
 
   if (route.kind === 'markets') {
+    const es = lang === 'es';
     return {
-      title: 'Agencia de publicidad para casas de apuestas en LATAM | Snack & Soda',
-      description:
-        'Publicidad y contenido para casas de apuestas e iGaming en Colombia, México, Perú, Argentina, Ecuador, El Salvador y Honduras.',
-      canonical: `${SITE_URL}${MARKETS_PATH}`,
+      title: es
+        ? 'Agencia de publicidad para casas de apuestas en LATAM | Snack & Soda'
+        : 'Advertising agency for betting operators in LATAM | Snack & Soda',
+      description: es
+        ? 'Publicidad y contenido para casas de apuestas e iGaming en Colombia, México, Perú, Argentina, Ecuador, El Salvador y Honduras.'
+        : 'Advertising and content for betting operators and iGaming in Colombia, Mexico, Peru, Argentina, Ecuador, El Salvador and Honduras.',
+      canonical: `${SITE_URL}${marketsPath(lang)}`,
       ogType: 'website',
       jsonLd: [
         {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Mercados de Snack & Soda en LATAM',
-          url: `${SITE_URL}${MARKETS_PATH}`,
-          inLanguage: 'es',
+          name: es ? 'Mercados de Snack & Soda en LATAM' : 'Snack & Soda markets in LATAM',
+          url: `${SITE_URL}${marketsPath(lang)}`,
+          inLanguage: lang,
           publisher: { '@id': ORG_ID },
           mainEntity: {
             '@type': 'ItemList',
             itemListElement: MARKETS.map((m, i) => ({
               '@type': 'ListItem',
               position: i + 1,
-              url: `${SITE_URL}${marketPath(m.slug)}`,
-              name: `Publicidad para casas de apuestas en ${m.country}`,
+              url: `${SITE_URL}${marketPath(m.slug, lang)}`,
+              name: es
+                ? `Publicidad para casas de apuestas en ${m.country.es}`
+                : `Advertising for betting operators in ${m.country.en}`,
             })),
           },
         },
         breadcrumbs([
-          { name: 'Inicio', path: '/' },
-          { name: 'Mercados', path: MARKETS_PATH },
+          { name: CRUMB_HOME[lang], path: homePath(lang) },
+          { name: CRUMB_MARKETS[lang], path: marketsPath(lang) },
         ]),
       ],
     };
@@ -147,10 +236,14 @@ export function metaFor(route: Route): PageMeta | null {
 
   if (route.kind === 'market') {
     const { market } = route;
-    const url = `${SITE_URL}${marketPath(market.slug)}`;
+    const es = lang === 'es';
+    const url = `${SITE_URL}${marketPath(market.slug, lang)}`;
+    const summary = market.summary[lang];
     return {
-      title: `Agencia de publicidad para casas de apuestas en ${market.country} | Snack & Soda`,
-      description: market.summary.length > 155 ? `${market.summary.slice(0, 152).trimEnd()}…` : market.summary,
+      title: es
+        ? `Agencia de publicidad para casas de apuestas en ${market.country.es} | Snack & Soda`
+        : `Advertising agency for betting operators in ${market.country.en} | Snack & Soda`,
+      description: summary.length > 155 ? `${summary.slice(0, 152).trimEnd()}…` : summary,
       canonical: url,
       ogType: 'website',
       jsonLd: [
@@ -158,31 +251,41 @@ export function metaFor(route: Route): PageMeta | null {
           '@context': 'https://schema.org',
           '@type': 'Service',
           '@id': `${url}#service`,
-          name: `Publicidad y contenido para casas de apuestas e iGaming en ${market.country}`,
-          serviceType: 'Agencia de contenido y publicidad para casas de apuestas e iGaming',
-          description: market.summary,
+          name: es
+            ? `Publicidad y contenido para casas de apuestas e iGaming en ${market.country.es}`
+            : `Advertising and content for betting operators and iGaming in ${market.country.en}`,
+          serviceType: es
+            ? 'Agencia de contenido y publicidad para casas de apuestas e iGaming'
+            : 'Content and advertising agency for betting operators and iGaming',
+          description: summary,
           url,
           provider: { '@id': ORG_ID },
-          areaServed: { '@type': 'Country', name: market.country, identifier: market.countryCode },
+          areaServed: { '@type': 'Country', name: market.country[lang], identifier: market.countryCode },
           audience: {
             '@type': 'BusinessAudience',
-            audienceType: `Operadores de apuestas deportivas, casinos online y marcas de iGaming en ${market.country}`,
+            audienceType: es
+              ? `Operadores de apuestas deportivas, casinos online y marcas de iGaming en ${market.country.es}`
+              : `Sports betting operators, online casinos and iGaming brands in ${market.country.en}`,
           },
         },
         breadcrumbs([
-          { name: 'Inicio', path: '/' },
-          { name: 'Mercados', path: MARKETS_PATH },
-          { name: market.country, path: marketPath(market.slug) },
+          { name: CRUMB_HOME[lang], path: homePath(lang) },
+          { name: CRUMB_MARKETS[lang], path: marketsPath(lang) },
+          { name: market.country[lang], path: marketPath(market.slug, lang) },
         ]),
       ],
     };
   }
 
   const { study } = route;
-  const url = `${SITE_URL}${casePath(study.slug)}`;
+  const es = lang === 'es';
+  const url = `${SITE_URL}${casePath(study.slug, lang)}`;
+  const summary = study.summary[lang];
   return {
-    title: `${study.shortTitle} | Caso de publicidad · Snack & Soda`,
-    description: study.summary.length > 155 ? `${study.summary.slice(0, 152).trimEnd()}…` : study.summary,
+    title: es
+      ? `${study.shortTitle.es} | Caso de publicidad · Snack & Soda`
+      : `${study.shortTitle.en} | Advertising case study · Snack & Soda`,
+    description: summary.length > 155 ? `${summary.slice(0, 152).trimEnd()}…` : summary,
     canonical: url,
     ogType: 'article',
     jsonLd: [
@@ -190,24 +293,24 @@ export function metaFor(route: Route): PageMeta | null {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         '@id': `${url}#case`,
-        name: study.title,
-        headline: study.title,
-        description: study.summary,
+        name: study.title[lang],
+        headline: study.title[lang],
+        description: summary,
         url,
-        inLanguage: 'es',
-        genre: 'Caso de éxito',
+        inLanguage: lang,
+        genre: es ? 'Caso de éxito' : 'Case study',
         creator: { '@id': ORG_ID },
         publisher: { '@id': ORG_ID },
         sourceOrganization: { '@type': 'Organization', name: study.client },
-        about: study.category,
+        about: study.category[lang],
         spatialCoverage: study.market,
-        ...(study.awards?.length ? { award: study.awards } : {}),
-        video: study.videos.map((v) => videoObject(v, study)),
+        ...(study.awards ? { award: study.awards[lang] } : {}),
+        video: study.videos.map((v) => videoObject(v, study, lang)),
       },
       breadcrumbs([
-        { name: 'Inicio', path: '/' },
-        { name: 'Casos', path: CASES_PATH },
-        { name: study.shortTitle, path: casePath(study.slug) },
+        { name: CRUMB_HOME[lang], path: homePath(lang) },
+        { name: CRUMB_CASES[lang], path: casesPath(lang) },
+        { name: study.shortTitle[lang], path: casePath(study.slug, lang) },
       ]),
     ],
   };

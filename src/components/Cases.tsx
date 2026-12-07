@@ -1,8 +1,43 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { CASES } from '../data/cases';
-import { casePath } from '../routes';
+import { casePath, casesPath } from '../routes';
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
+
+interface CasesCopy {
+  label: string;
+  title: JSX.Element;
+  goToCase: (n: number) => string;
+  prev: string;
+  next: string;
+  viewCase: string;
+  viewAll: string;
+}
+
+const COPY: Record<Lang, CasesCopy> = {
+  es: {
+    label: 'Casos',
+    title: <>contenido que la audiencia <em>elige ver.</em></>,
+    goToCase: (n) => `Ir al caso ${n}`,
+    prev: 'Anterior',
+    next: 'Siguiente',
+    viewCase: 'Ver caso',
+    viewAll: 'Ver todos los casos de éxito',
+  },
+  en: {
+    label: 'Cases',
+    title: <>content the audience <em>chooses to watch.</em></>,
+    goToCase: (n) => `Go to case ${n}`,
+    prev: 'Previous',
+    next: 'Next',
+    viewCase: 'View case',
+    viewAll: 'View all case studies',
+  },
+};
 
 export default function Cases() {
+  const lang = useLang();
+  const t = COPY[lang];
   const [idx, setIdx] = useState(0);
   const [autoplay, setAutoplay] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,11 +77,9 @@ export default function Cases() {
       <div className="section-head">
         <div className="label reveal">
           <span className="num">06</span>
-          <span>Casos</span>
+          <span>{t.label}</span>
         </div>
-        <h2 className="title reveal delay-1">
-          contenido que la audiencia <em>elige ver.</em>
-        </h2>
+        <h2 className="title reveal delay-1">{t.title}</h2>
       </div>
 
       <div ref={stageRef} className="cases-track-wrap reveal">
@@ -77,15 +110,15 @@ export default function Cases() {
               key={i}
               className={i === idx ? 'active' : ''}
               onClick={() => goTo(i)}
-              aria-label={`Ir al caso ${i + 1}`}
+              aria-label={t.goToCase(i + 1)}
             >
               {String(i + 1).padStart(2, '0')}
             </button>
           ))}
         </div>
         <div className="cases-arrows">
-          <button onClick={prev} aria-label="Anterior">←</button>
-          <button onClick={next} aria-label="Siguiente">→</button>
+          <button onClick={prev} aria-label={t.prev}>←</button>
+          <button onClick={next} aria-label={t.next}>→</button>
         </div>
       </div>
 
@@ -110,8 +143,8 @@ export default function Cases() {
             <div className="ttl">{c.title}</div>
             <div className="meta">{c.client}</div>
             {c.slug && (
-              <a className="case-link" href={casePath(c.slug)} onClick={(e) => e.stopPropagation()}>
-                Ver caso <span aria-hidden="true">→</span>
+              <a className="case-link" href={casePath(c.slug, lang)} onClick={(e) => e.stopPropagation()}>
+                {t.viewCase} <span aria-hidden="true">→</span>
               </a>
             )}
           </div>
@@ -119,7 +152,7 @@ export default function Cases() {
       </div>
 
       <div className="cases-all">
-        <a href="/casos/">Ver todos los casos de éxito <span aria-hidden="true">→</span></a>
+        <a href={casesPath(lang)}>{t.viewAll} <span aria-hidden="true">→</span></a>
       </div>
     </section>
   );
