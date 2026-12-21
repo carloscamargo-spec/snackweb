@@ -1,14 +1,29 @@
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
+
+const COPY: Record<Lang, { label: string; title: JSX.Element }> = {
+  es: {
+    label: 'El manifiesto',
+    title: <>lo decimos en <em>voz alta.</em></>,
+  },
+  en: {
+    label: 'The manifesto',
+    title: <>we say it <em>out loud.</em></>,
+  },
+};
+
 export default function VideoEmbed() {
+  const lang = useLang();
+  const t = COPY[lang];
+
   return (
     <section id="manifiesto" className="section embed">
       <div className="section-head">
         <div className="label reveal">
           <span className="num">02</span>
-          <span>El manifiesto</span>
+          <span>{t.label}</span>
         </div>
-        <h2 className="title reveal delay-1">
-          lo decimos en <em>voz alta.</em>
-        </h2>
+        <h2 className="title reveal delay-1">{t.title}</h2>
       </div>
       <div className="embed-meta reveal">
         <span>· Manifesto / 02 · Snack &amp; Soda</span>

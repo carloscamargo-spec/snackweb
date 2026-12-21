@@ -6,7 +6,9 @@ import Footer from '../components/Footer';
 import BearMascot from '../components/BearMascot';
 import PageHero from '../components/PageHero';
 import { CASE_STUDIES } from '../data/caseStudies';
-import { casePath, CASES_PATH } from '../routes';
+import { casePath, casesPath, homePath } from '../routes';
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
 import type { CaseStudy } from '../types';
 
 interface CaseStudyPageProps {
@@ -14,6 +16,61 @@ interface CaseStudyPageProps {
 }
 
 const pad = (n: number): string => String(n).padStart(2, '0');
+
+interface PageCopy {
+  crumbHome: string;
+  crumbCases: string;
+  challenge: { label: string; title: [string, string] };
+  idea: { label: string; title: [string, string] };
+  execution: { label: string; title: [string, string] };
+  results: { label: string; title: [string, string] };
+  awards: { label: string; title: [string, string] };
+  videosLabel: string;
+  videosTitle: JSX.Element;
+  videosAria: string;
+  ctaLabel: string;
+  ctaTitle: JSX.Element;
+  ctaBtn: string;
+  moreLabel: string;
+  moreAria: string;
+}
+
+const COPY: Record<Lang, PageCopy> = {
+  es: {
+    crumbHome: 'Inicio',
+    crumbCases: 'Casos',
+    challenge: { label: 'El reto', title: ['el', 'reto.'] },
+    idea: { label: 'La idea', title: ['la', 'idea.'] },
+    execution: { label: 'La ejecución', title: ['la', 'ejecución.'] },
+    results: { label: 'Resultados', title: ['los', 'resultados.'] },
+    awards: { label: 'Reconocimientos', title: ['en la', 'vitrina.'] },
+    videosLabel: 'Videos',
+    videosTitle: <>la campaña <em>en video.</em></>,
+    videosAria: 'Videos de la campaña',
+    ctaLabel: '07 — Hablemos',
+    ctaTitle: <>¿tu marca es el <em>próximo caso?</em></>,
+    ctaBtn: 'Hablemos',
+    moreLabel: 'Más casos',
+    moreAria: 'Más casos',
+  },
+  en: {
+    crumbHome: 'Home',
+    crumbCases: 'Case studies',
+    challenge: { label: 'The challenge', title: ['the', 'challenge.'] },
+    idea: { label: 'The idea', title: ['the', 'idea.'] },
+    execution: { label: 'The execution', title: ['the', 'execution.'] },
+    results: { label: 'Results', title: ['the', 'results.'] },
+    awards: { label: 'Recognition', title: ['in the', 'trophy case.'] },
+    videosLabel: 'Videos',
+    videosTitle: <>the campaign <em>on video.</em></>,
+    videosAria: 'Campaign videos',
+    ctaLabel: '07 — Let’s talk',
+    ctaTitle: <>is your brand the <em>next case?</em></>,
+    ctaBtn: 'Let’s talk',
+    moreLabel: 'More cases',
+    moreAria: 'More cases',
+  },
+};
 
 interface CaseSectionProps {
   num: number;
@@ -41,6 +98,8 @@ function CaseSection({ num, label, title, children }: CaseSectionProps) {
 
 export default function CaseStudyPage({ study }: CaseStudyPageProps) {
   useReveal();
+  const lang = useLang();
+  const t = COPY[lang];
   const [videoIdx, setVideoIdx] = useState(0);
   const video = study.videos[videoIdx];
   const others = CASE_STUDIES.filter((c) => c.slug !== study.slug);
@@ -53,29 +112,33 @@ export default function CaseStudyPage({ study }: CaseStudyPageProps) {
         <PageHero
           image="/bear-beach.webp"
           imagePosition="center 35%"
-          crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Casos', href: CASES_PATH }, { label: study.shortTitle }]}
+          crumbs={[
+            { label: t.crumbHome, href: homePath(lang) },
+            { label: t.crumbCases, href: casesPath(lang) },
+            { label: study.shortTitle[lang] },
+          ]}
           label={<><span className="num">CASE</span><span>{study.client}</span></>}
-          title={<>{study.displayTitle[0]} <em>{study.displayTitle[1]}</em></>}
-          tagline={study.summary}
-          meta={[study.market, study.years, study.category]}
+          title={<>{study.displayTitle[lang][0]} <em>{study.displayTitle[lang][1]}</em></>}
+          tagline={study.summary[lang]}
+          meta={[study.market, study.years, study.category[lang]]}
         />
 
-        <CaseSection num={++n} label="El reto" title={['el', 'reto.']}>
-          <p>{study.challenge}</p>
+        <CaseSection num={++n} label={t.challenge.label} title={t.challenge.title}>
+          <p>{study.challenge[lang]}</p>
         </CaseSection>
 
-        <CaseSection num={++n} label="La idea" title={['la', 'idea.']}>
-          <p>{study.idea}</p>
+        <CaseSection num={++n} label={t.idea.label} title={t.idea.title}>
+          <p>{study.idea[lang]}</p>
         </CaseSection>
 
-        <CaseSection num={++n} label="La ejecución" title={['la', 'ejecución.']}>
+        <CaseSection num={++n} label={t.execution.label} title={t.execution.title}>
           <ul>
-            {study.execution.map((item) => <li key={item}>{item}</li>)}
+            {study.execution[lang].map((item) => <li key={item}>{item}</li>)}
           </ul>
         </CaseSection>
 
         {study.results.length > 0 && (
-          <CaseSection num={++n} label="Resultados" title={['los', 'resultados.']}>
+          <CaseSection num={++n} label={t.results.label} title={t.results.title}>
             <dl className="page-case-results">
               {study.results.map((r) => (
                 <div key={r.label}><dt>{r.value}</dt><dd>{r.label}</dd></div>
@@ -84,23 +147,21 @@ export default function CaseStudyPage({ study }: CaseStudyPageProps) {
           </CaseSection>
         )}
 
-        {study.awards && study.awards.length > 0 && (
-          <CaseSection num={++n} label="Reconocimientos" title={['en la', 'vitrina.']}>
+        {study.awards && study.awards[lang].length > 0 && (
+          <CaseSection num={++n} label={t.awards.label} title={t.awards.title}>
             <ul>
-              {study.awards.map((a) => <li key={a}>{a}</li>)}
+              {study.awards[lang].map((a) => <li key={a}>{a}</li>)}
             </ul>
           </CaseSection>
         )}
 
-        <section className="section cases" aria-label="Videos de la campaña">
+        <section className="section cases" aria-label={t.videosAria}>
           <div className="section-head">
             <div className="label reveal">
               <span className="num">{pad(++n)}</span>
-              <span>Videos</span>
+              <span>{t.videosLabel}</span>
             </div>
-            <h2 className="title reveal delay-1">
-              la campaña <em>en video.</em>
-            </h2>
+            <h2 className="title reveal delay-1">{t.videosTitle}</h2>
           </div>
 
           <div className="cases-track-wrap">
@@ -140,24 +201,24 @@ export default function CaseStudyPage({ study }: CaseStudyPageProps) {
         </section>
 
         <section className="page-cta">
-          <div className="page-cta-label">07 — Hablemos</div>
-          <p className="page-cta-title">¿tu marca es el <em>próximo caso?</em></p>
-          <a className="form-submit" href="/#contacto">Hablemos <span className="arrow">→</span></a>
+          <div className="page-cta-label">{t.ctaLabel}</div>
+          <p className="page-cta-title">{t.ctaTitle}</p>
+          <a className="form-submit" href={`${homePath(lang)}#contacto`}>{t.ctaBtn} <span className="arrow">→</span></a>
         </section>
 
-        <section className="section page-more" aria-label="Más casos">
+        <section className="section page-more" aria-label={t.moreAria}>
           <div className="section-head">
             <div className="label">
               <span className="num">+</span>
-              <span>Más casos</span>
+              <span>{t.moreLabel}</span>
             </div>
           </div>
           <ul className="page-more-list">
             {others.map((c) => (
               <li key={c.slug}>
-                <a href={casePath(c.slug)}>
+                <a href={casePath(c.slug, lang)}>
                   <span className="page-more-client">{c.client}</span>
-                  <span className="page-more-title">{c.displayTitle[0]} <em>{c.displayTitle[1]}</em></span>
+                  <span className="page-more-title">{c.displayTitle[lang][0]} <em>{c.displayTitle[lang][1]}</em></span>
                   <span className="page-more-arrow" aria-hidden="true">→</span>
                 </a>
               </li>

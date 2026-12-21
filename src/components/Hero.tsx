@@ -1,6 +1,38 @@
 import MediaWithFallback from './MediaWithFallback';
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
+
+// "A content agency for ads haters." is the brand statement and stays in
+// English in both versions; the supporting copy is what gets localized.
+const COPY: Record<Lang, { tagline: JSX.Element; caseStudies: string; scroll: string }> = {
+  es: {
+    tagline: (
+      <>
+        <strong>A content agency for ads haters.</strong> Agencia de contenido y publicidad para
+        casas de apuestas, iGaming y entretenimiento: convertimos el betting en contenido que la
+        audiencia decide ver — no que tolera.
+      </>
+    ),
+    caseStudies: 'CASE STUDIES',
+    scroll: 'Scroll',
+  },
+  en: {
+    tagline: (
+      <>
+        <strong>A content agency for ads haters.</strong> A content and advertising agency for
+        betting operators, iGaming and entertainment: we turn betting into content the audience
+        chooses to watch — not content they tolerate.
+      </>
+    ),
+    caseStudies: 'CASE STUDIES',
+    scroll: 'Scroll',
+  },
+};
 
 export default function Hero() {
+  const lang = useLang();
+  const t = COPY[lang];
+
   return (
     <section id="top" className="hero">
       <MediaWithFallback
@@ -17,7 +49,7 @@ export default function Hero() {
       <div className="hero-content">
         <div className="hero-meta-top">
           <div>EST. 2024 · BOG / LATAM</div>
-          <div>CASE STUDIES <span>↗</span></div>
+          <div>{t.caseStudies} <span>↗</span></div>
         </div>
 
         <div className="hero-bottom">
@@ -26,11 +58,7 @@ export default function Hero() {
           </div>
           <div className="hero-sub">
             {/* The page's H1 is the value proposition; the wordmark above is the brand, not the topic. */}
-            <h1 className="hero-tagline reveal delay-1">
-              <strong>A content agency for ads haters.</strong> Agencia de contenido y publicidad para
-              casas de apuestas, iGaming y entretenimiento: convertimos el betting en contenido que la
-              audiencia decide ver — no que tolera.
-            </h1>
+            <h1 className="hero-tagline reveal delay-1">{t.tagline}</h1>
             <div className="hero-index reveal delay-2">
               <span>Issue N° 026</span>
               <span>·</span>
@@ -40,7 +68,7 @@ export default function Hero() {
         </div>
 
         <div className="scroll-cue">
-          <span>Scroll</span>
+          <span>{t.scroll}</span>
           <span className="line" />
         </div>
       </div>

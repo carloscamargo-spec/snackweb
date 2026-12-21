@@ -1,9 +1,11 @@
 import App from './App';
+import LangBanner from './components/LangBanner';
 import CaseStudyPage from './pages/CaseStudyPage';
 import CasesIndexPage from './pages/CasesIndexPage';
 import MarketPage from './pages/MarketPage';
 import MarketsIndexPage from './pages/MarketsIndexPage';
-import { resolveRoute } from './routes';
+import { LangProvider } from './i18n';
+import { resolveRoute, pathInLang } from './routes';
 
 interface RootProps {
   path: string;
@@ -13,9 +15,21 @@ interface RootProps {
 // to its own index.html and navigation between pages is a full page load.
 export default function Root({ path }: RootProps) {
   const route = resolveRoute(path);
-  if (route.kind === 'case') return <CaseStudyPage study={route.study} />;
-  if (route.kind === 'cases') return <CasesIndexPage />;
-  if (route.kind === 'market') return <MarketPage market={route.market} />;
-  if (route.kind === 'markets') return <MarketsIndexPage />;
-  return <App />;
+
+  let page;
+  if (route.kind === 'case') page = <CaseStudyPage study={route.study} />;
+  else if (route.kind === 'cases') page = <CasesIndexPage />;
+  else if (route.kind === 'market') page = <MarketPage market={route.market} />;
+  else if (route.kind === 'markets') page = <MarketsIndexPage />;
+  else page = <App />;
+
+  const altLang = route.lang === 'es' ? 'en' : 'es';
+  const altPath = pathInLang(route, altLang);
+
+  return (
+    <LangProvider lang={route.lang} altPath={altPath}>
+      {page}
+      <LangBanner altHref={altPath} />
+    </LangProvider>
+  );
 }

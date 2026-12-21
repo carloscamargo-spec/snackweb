@@ -1,3 +1,5 @@
+import type { L } from '../i18n';
+
 export interface CaseItem {
   id: string;
   title: string;
@@ -6,17 +8,17 @@ export interface CaseItem {
 }
 
 export interface TruthCard {
-  idx: string;
+  idx: L;
   stat: string;
   unit: string;
-  desc: string;
-  src: string;
+  desc: L;
+  src: L;
 }
 
 export interface FrameworkItem {
   acr: string;
-  name: string;
-  desc: string;
+  name: L;
+  desc: L;
   num: string;
 }
 
@@ -45,31 +47,31 @@ export interface CaseResult {
 export interface CaseStudy {
   slug: string;
   client: string;
-  title: string;
+  title: L;
   /** Lowercase display headline in the home's voice: [plain part, highlighted part]. */
-  displayTitle: [string, string];
-  shortTitle: string;
+  displayTitle: L<[string, string]>;
+  shortTitle: L;
   market: string;
   years: string;
-  category: string;
-  summary: string;
-  challenge: string;
-  idea: string;
-  execution: string[];
+  category: L;
+  summary: L;
+  challenge: L;
+  idea: L;
+  execution: L<string[]>;
   results: CaseResult[];
   videos: CaseVideo[];
-  awards?: string[];
+  awards?: L<string[]>;
 }
 
 export interface Market {
   slug: string;
-  country: string;
+  country: L;
   /** ISO 3166-1 alpha-2, used in schema.org areaServed. */
   countryCode: string;
-  displayTitle: [string, string];
-  summary: string;
-  audience: string;
-  regulation: string;
-  approach: string[];
+  displayTitle: L<[string, string]>;
+  summary: L;
+  audience: L;
+  regulation: L;
+  approach: L<string[]>;
   caseSlugs: string[];
 }

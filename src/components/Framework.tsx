@@ -1,7 +1,22 @@
 import { useEffect, useRef } from 'react';
 import { FRAMEWORK_ITEMS } from '../data/framework';
+import { useLang } from '../i18n';
+import type { Lang } from '../i18n';
+
+const COPY: Record<Lang, { label: string; title: JSX.Element }> = {
+  es: {
+    label: 'El framework',
+    title: <>tres sistemas.<br />una sola <em>tesis.</em></>,
+  },
+  en: {
+    label: 'The framework',
+    title: <>three systems.<br />one single <em>thesis.</em></>,
+  },
+};
 
 export default function Framework() {
+  const lang = useLang();
+  const t = COPY[lang];
   const sectionRef = useRef<HTMLElement>(null);
   const ref0 = useRef<HTMLElement>(null);
   const ref1 = useRef<HTMLElement>(null);
@@ -36,12 +51,9 @@ export default function Framework() {
       <div className="section-head">
         <div className="label reveal">
           <span className="num">05</span>
-          <span>El framework</span>
+          <span>{t.label}</span>
         </div>
-        <h2 className="title reveal delay-1">
-          tres sistemas.<br />
-          una sola <em>tesis.</em>
-        </h2>
+        <h2 className="title reveal delay-1">{t.title}</h2>
       </div>
 
       <div className="framework-grid">
@@ -49,8 +61,8 @@ export default function Framework() {
           <article ref={refs[i]} key={it.acr} className="framework-card">
             <div className="fw-num">{it.num}</div>
             <div className="fw-acr">{it.acr}</div>
-            <div className="fw-name">{it.name}</div>
-            <p className="fw-desc">{it.desc}</p>
+            <div className="fw-name">{it.name[lang]}</div>
+            <p className="fw-desc">{it.desc[lang]}</p>
           </article>
         ))}
       </div>
