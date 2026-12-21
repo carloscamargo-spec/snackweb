@@ -39,6 +39,18 @@ export const MARKETS: Market[] = [
         'Product content that feels everyday: top-ups, bonuses and sign-ups told as entertainment.',
       ],
     },
+    faqs: {
+      es: [
+        { q: '¿Es legal hacer publicidad para casas de apuestas en Colombia?', a: 'Sí, siempre que el operador esté autorizado por Coljuegos y la comunicación incluya mensajes de juego responsable. Trabajamos únicamente con operadores licenciados.' },
+        { q: '¿Qué hace una agencia de contenido para operadores de apuestas?', a: 'Construye el territorio de marca y lo convierte en contenido que la audiencia elige ver: campañas con talento deportivo, series de producto, piezas para redes y estrategias de retención — no solo pauta.' },
+        { q: '¿Qué casos tienen con operadores colombianos?', a: 'Wplay (plataforma "POWER" con René Higuita, 2019–2023) y YaJuego ("Diversión que Paga" con Óscar Córdoba), además de LUKA, nuestra plataforma de retención con IA.' },
+      ],
+      en: [
+        { q: 'Is betting advertising legal in Colombia?', a: 'Yes, as long as the operator is licensed by Coljuegos and the communication carries responsible gaming messages. We only work with licensed operators.' },
+        { q: 'What does a content agency do for betting operators?', a: 'It builds the brand territory and turns it into content the audience chooses to watch: campaigns with sports talent, product series, social-first pieces and retention strategies — not just media buying.' },
+        { q: 'What cases do you have with Colombian operators?', a: 'Wplay (the "POWER" platform with René Higuita, 2019–2023) and YaJuego ("Fun that Pays" with Óscar Córdoba), plus LUKA, our AI-powered retention platform.' },
+      ],
+    },
     caseSlugs: ['wplay-power', 'yajuego-diversion-que-paga', 'luka-app'],
   },
   {
@@ -71,6 +83,18 @@ export const MARKETS: Market[] = [
         'Creative platforms built for digital and social, less dependent on broadcast TV.',
         'Content with local talent and creators, in Mexican — not "neutral" — Spanish.',
         'Communication only for operators with a valid permit, with responsible gaming messages.',
+      ],
+    },
+    faqs: {
+      es: [
+        { q: '¿Se puede hacer publicidad de apuestas en México?', a: 'Sí, para operadores con permiso vigente de SEGOB bajo la Ley Federal de Juegos y Sorteos. Hay iniciativas para restringir la publicidad en TV familiar, por eso diseñamos campañas que viven en digital y redes.' },
+        { q: '¿Qué diferencia a una campaña de betting en México?', a: 'El lenguaje: contenido con talento y creadores mexicanos, hablado en mexicano y no en "español neutro", montado sobre Liga MX, NFL y box — donde la audiencia realmente conversa.' },
+        { q: '¿Trabajan con operadores que están entrando a México?', a: 'Sí. Ayudamos a construir marca desde cero o a aterrizar una marca regional al mercado mexicano, con estrategia, contenido y producción local.' },
+      ],
+      en: [
+        { q: 'Is betting advertising allowed in Mexico?', a: 'Yes, for operators holding a valid SEGOB permit under the Federal Gaming and Raffles Law. Bills aim to restrict ads on family TV, which is why we build campaigns that live in digital and social.' },
+        { q: 'What makes a betting campaign different in Mexico?', a: 'The language: content with Mexican talent and creators, spoken in Mexican — not "neutral" — Spanish, built on Liga MX, NFL and boxing, where the audience actually talks.' },
+        { q: 'Do you work with operators entering Mexico?', a: 'Yes. We build brands from scratch or localize a regional brand for the Mexican market, with strategy, content and local production.' },
       ],
     },
     caseSlugs: ['wplay-power', 'yajuego-diversion-que-paga'],
@@ -107,6 +131,16 @@ export const MARKETS: Market[] = [
         'Pieces that comply with the regulated market\'s rules from the script onward.',
       ],
     },
+    faqs: {
+      es: [
+        { q: '¿La publicidad de apuestas es legal en Perú?', a: 'Sí, desde febrero de 2024 bajo la Ley 31557 (modificada por la 31806), solo para plataformas autorizadas por MINCETUR. Nuestras campañas cumplen las reglas desde el guion.' },
+        { q: '¿Cómo destacar entre tantos operadores autorizados en Perú?', a: 'Con historia, no con bonos: narrativa de temporada alrededor de la Liga 1 y la Selección, y contenido de producto y retención que el usuario recuerda.' },
+      ],
+      en: [
+        { q: 'Is betting advertising legal in Peru?', a: 'Yes, since February 2024 under Law 31557 (amended by 31806), only for platforms licensed by MINCETUR. Our campaigns comply from the script onward.' },
+        { q: 'How do you stand out among so many licensed operators in Peru?', a: 'With story, not bonuses: season-long narrative around Liga 1 and the national team, plus product and retention content users actually remember.' },
+      ],
+    },
     caseSlugs: ['yajuego-diversion-que-paga', 'luka-app'],
   },
   {
@@ -139,6 +173,16 @@ export const MARKETS: Market[] = [
         'Campaigns tailored to each jurisdiction where the operator holds a license.',
         'Entertainment and humor over direct promo.',
         'Warnings and responsible gaming messages built into the creative, not tacked onto the end.',
+      ],
+    },
+    faqs: {
+      es: [
+        { q: '¿Cómo funciona la publicidad de apuestas en Argentina?', a: 'El juego online se regula provincia por provincia, con licencias separadas (CABA, PBA, Córdoba, Santa Fe). Adaptamos cada campaña a las jurisdicciones donde el operador tiene licencia, con las advertencias obligatorias integradas en la creatividad.' },
+        { q: '¿Qué tono funciona con la audiencia argentina?', a: 'Humor y autenticidad por encima del presupuesto: es una audiencia que detecta lo impostado al instante. Entretenimiento primero, promo después.' },
+      ],
+      en: [
+        { q: 'How does betting advertising work in Argentina?', a: 'Online gaming is regulated province by province, with separate licenses (Buenos Aires City and Province, Córdoba, Santa Fe). We tailor every campaign to the jurisdictions where the operator holds a license, with mandatory warnings built into the creative.' },
+        { q: 'What tone works with the Argentine audience?', a: 'Humor and authenticity over budget: this audience spots anything fake instantly. Entertainment first, promo second.' },
       ],
     },
     caseSlugs: ['wplay-power', 'yajuego-diversion-que-paga'],
@@ -175,6 +219,16 @@ export const MARKETS: Market[] = [
         'Responsible gaming messages and a focus on licensed operators.',
       ],
     },
+    faqs: {
+      es: [
+        { q: '¿Cómo está regulada la publicidad de apuestas en Ecuador?', a: 'El reglamento de la Ley del Deporte exige licencia del ente rector para ofrecer pronósticos deportivos en línea, y la actividad ya está gravada. Es un marco reciente, por eso comunicamos solo para operadores licenciados.' },
+        { q: '¿Qué canales funcionan en Ecuador?', a: 'Redes y móvil antes que medios tradicionales: la audiencia es joven, vive la LigaPro y el Clásico del Astillero en el celular.' },
+      ],
+      en: [
+        { q: 'How is betting advertising regulated in Ecuador?', a: 'The Sports Law regulations require a license from the national sports authority for online sports predictions, and the activity is already taxed. The framework is recent, so we communicate only for licensed operators.' },
+        { q: 'Which channels work in Ecuador?', a: 'Social and mobile before traditional media: the audience is young and lives LigaPro and the Clásico del Astillero on their phones.' },
+      ],
+    },
     caseSlugs: ['wplay-power', 'luka-app'],
   },
   {
@@ -209,6 +263,16 @@ export const MARKETS: Market[] = [
         'Local legal review of every campaign while the framework is defined.',
       ],
     },
+    faqs: {
+      es: [
+        { q: '¿Se puede hacer publicidad de apuestas en El Salvador?', a: 'El marco para apuestas online sigue en discusión. Mientras se define, recomendamos comunicar con prudencia, con mensajes de juego responsable y revisión legal local de cada campaña.' },
+        { q: '¿Atienden operadores regionales en Centroamérica?', a: 'Sí: estrategia de marca regional adaptada país por país, con contenido digital y talento local.' },
+      ],
+      en: [
+        { q: 'Is betting advertising allowed in El Salvador?', a: 'The online betting framework is still under discussion. While it takes shape, we recommend communicating cautiously, with responsible gaming messages and local legal review of every campaign.' },
+        { q: 'Do you serve regional operators across Central America?', a: 'Yes: a regional brand strategy adapted country by country, with digital content and local talent.' },
+      ],
+    },
     caseSlugs: ['wplay-power', 'yajuego-diversion-que-paga'],
   },
   {
@@ -241,6 +305,16 @@ export const MARKETS: Market[] = [
         'A regional brand strategy for Central America, adapted to each country.',
         'Digital and social content with local talent.',
         'Local legal review of every campaign while the framework is defined.',
+      ],
+    },
+    faqs: {
+      es: [
+        { q: '¿Cómo es la regulación de apuestas online en Honduras?', a: 'Los establecimientos físicos tienen marco propio, pero las reglas para el juego online siguen sin definirse y hay proyectos de ley en preparación. Comunicamos con prudencia y revisión legal local.' },
+        { q: '¿Qué mueve a la audiencia hondureña?', a: 'La Liga Nacional, el clásico Olimpia–Motagua y la Selección — una audiencia que vive el fútbol en el celular, ideal para contenido social-first.' },
+      ],
+      en: [
+        { q: 'How is online betting regulated in Honduras?', a: 'Physical venues have their own framework, but online rules remain undefined with draft bills in preparation. We communicate cautiously with local legal review.' },
+        { q: 'What moves the Honduran audience?', a: 'The Liga Nacional, the Olimpia–Motagua derby and the national team — an audience that lives football on their phones, ideal for social-first content.' },
       ],
     },
     caseSlugs: ['wplay-power', 'yajuego-diversion-que-paga'],

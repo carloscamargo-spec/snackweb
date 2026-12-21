@@ -1,6 +1,7 @@
 import App from './App';
 import LangBanner from './components/LangBanner';
 import CaseStudyPage from './pages/CaseStudyPage';
+import ServicesPage from './pages/ServicesPage';
 import CasesIndexPage from './pages/CasesIndexPage';
 import MarketPage from './pages/MarketPage';
 import MarketsIndexPage from './pages/MarketsIndexPage';
@@ -17,7 +18,8 @@ export default function Root({ path }: RootProps) {
   const route = resolveRoute(path);
 
   let page;
-  if (route.kind === 'case') page = <CaseStudyPage study={route.study} />;
+  if (route.kind === 'services') page = <ServicesPage />;
+  else if (route.kind === 'case') page = <CaseStudyPage study={route.study} />;
   else if (route.kind === 'cases') page = <CasesIndexPage />;
   else if (route.kind === 'market') page = <MarketPage market={route.market} />;
   else if (route.kind === 'markets') page = <MarketsIndexPage />;

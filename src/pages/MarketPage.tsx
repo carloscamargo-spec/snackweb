@@ -30,6 +30,8 @@ interface PageCopy {
   howTitle: JSX.Element;
   casesLabel: string;
   casesTitle: JSX.Element;
+  faqLabel: string;
+  faqTitle: JSX.Element;
   viewCase: string;
   ctaLabel: string;
   ctaTitle: (country: string) => JSX.Element;
@@ -54,6 +56,8 @@ const COPY: Record<Lang, PageCopy> = {
     howTitle: <>nuestro <em>enfoque.</em></>,
     casesLabel: 'Casos',
     casesTitle: <>lo que ya <em>hicimos.</em></>,
+    faqLabel: 'Preguntas frecuentes',
+    faqTitle: <>lo que siempre <em>preguntan.</em></>,
     viewCase: 'Ver caso',
     ctaLabel: '07 — Hablemos',
     ctaTitle: (country) => <>¿operas en <em>{country.toLowerCase()}?</em></>,
@@ -76,6 +80,8 @@ const COPY: Record<Lang, PageCopy> = {
     howTitle: <>our <em>approach.</em></>,
     casesLabel: 'Cases',
     casesTitle: <>what we’ve <em>already done.</em></>,
+    faqLabel: 'FAQ',
+    faqTitle: <>what everyone <em>asks.</em></>,
     viewCase: 'View case',
     ctaLabel: '07 — Let’s talk',
     ctaTitle: (country) => <>operating in <em>{country.toLowerCase()}?</em></>,
@@ -160,6 +166,21 @@ export default function MarketPage({ market }: MarketPageProps) {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="section page-case-section">
+          <div className="section-head">
+            <div className="label reveal"><span className="num">05</span><span>{t.faqLabel}</span></div>
+            <h2 className="title page-case-title reveal delay-1">{t.faqTitle}</h2>
+          </div>
+          <div className="page-case-text reveal delay-2">
+            {market.faqs[lang].map((f) => (
+              <details key={f.q} className="market-faq">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section className="page-cta">

@@ -9,6 +9,7 @@ const ORG_ID = `${SITE_URL}/#organization`;
 
 export type Route =
   | { kind: 'home'; path: string; lang: Lang }
+  | { kind: 'services'; path: string; lang: Lang }
   | { kind: 'cases'; path: string; lang: Lang }
   | { kind: 'case'; path: string; lang: Lang; study: CaseStudy }
   | { kind: 'markets'; path: string; lang: Lang }
@@ -35,9 +36,9 @@ export interface HeadExtras {
 // so every internal link, canonical and sitemap entry uses the trailing slash.
 // English lives under /en/ with translated section segments (/en/cases/, /en/markets/);
 // case and market slugs stay identical in both languages so mapping is 1:1.
-const SEGMENTS: Record<Lang, { cases: string; markets: string }> = {
-  es: { cases: 'casos', markets: 'mercados' },
-  en: { cases: 'cases', markets: 'markets' },
+const SEGMENTS: Record<Lang, { cases: string; markets: string; services: string }> = {
+  es: { cases: 'casos', markets: 'mercados', services: 'servicios' },
+  en: { cases: 'cases', markets: 'markets', services: 'services' },
 };
 
 export const homePath = (lang: Lang): string => (lang === 'es' ? '/' : '/en/');
@@ -47,10 +48,13 @@ export const casePath = (slug: string, lang: Lang): string => `${casesPath(lang)
 export const marketsPath = (lang: Lang): string =>
   lang === 'es' ? `/${SEGMENTS.es.markets}/` : `/en/${SEGMENTS.en.markets}/`;
 export const marketPath = (slug: string, lang: Lang): string => `${marketsPath(lang)}${slug}/`;
+export const servicesPath = (lang: Lang): string =>
+  lang === 'es' ? `/${SEGMENTS.es.services}/` : `/en/${SEGMENTS.en.services}/`;
 
 // Every URL the build prerenders, in sitemap order.
 const pathsFor = (lang: Lang): string[] => [
   homePath(lang),
+  servicesPath(lang),
   casesPath(lang),
   ...CASE_STUDIES.map((c) => casePath(c.slug, lang)),
   marketsPath(lang),
@@ -69,6 +73,7 @@ export function resolveRoute(pathname: string): Route {
   const seg = SEGMENTS[lang];
 
   if (path === '/') return { kind: 'home', path: homePath(lang), lang };
+  if (path === `/${seg.services}`) return { kind: 'services', path: servicesPath(lang), lang };
   if (path === `/${seg.cases}`) return { kind: 'cases', path: casesPath(lang), lang };
   if (path === `/${seg.markets}`) return { kind: 'markets', path: marketsPath(lang), lang };
 
@@ -86,6 +91,8 @@ export function resolveRoute(pathname: string): Route {
 /** The same page in the given language — used by the switcher, the banner and hreflang. */
 export function pathInLang(route: Route, lang: Lang): string {
   switch (route.kind) {
+    case 'services':
+      return servicesPath(lang);
     case 'cases':
       return casesPath(lang);
     case 'case':
@@ -155,6 +162,46 @@ export function metaFor(route: Route): PageMeta | null {
       canonical: `${SITE_URL}${homePath('en')}`,
       ogType: 'website',
       jsonLd: [],
+    };
+  }
+
+  if (route.kind === 'services') {
+    const es = lang === 'es';
+    const url = `${SITE_URL}${servicesPath(lang)}`;
+    return {
+      title: es
+        ? 'Servicios: contenido, campañas y retención para iGaming | Snack & Soda'
+        : 'Services: content, campaigns and retention for iGaming | Snack & Soda',
+      description: es
+        ? 'Campañas con talento deportivo, equipos de marketing dedicados (Marketing Teams), retención con IA y producción social-first para operadores de apuestas en LATAM.'
+        : 'Campaigns with sports talent, dedicated marketing teams, AI-powered retention and social-first production for betting operators in LATAM.',
+      canonical: url,
+      ogType: 'website',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: es
+            ? 'Servicios de contenido y publicidad para betting, iGaming y entretenimiento'
+            : 'Content and advertising services for betting, iGaming and entertainment',
+          provider: { '@id': ORG_ID },
+          areaServed: { '@type': 'Place', name: 'Latin America' },
+          url,
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: es ? 'Servicios Snack & Soda' : 'Snack & Soda services',
+            itemListElement: (es
+              ? ['Contenido y campañas', 'Marketing Teams (equipos dedicados)', 'Retención y gamificación con IA', 'Producción y social-first']
+              : ['Content and campaigns', 'Marketing Teams (dedicated teams)', 'AI-powered retention and gamification', 'Production and social-first']
+            ).map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })),
+          },
+        },
+        breadcrumbs([
+          { name: CRUMB_HOME[lang], path: homePath(lang) },
+          { name: es ? 'Servicios' : 'Services', path: servicesPath(lang) },
+        ]),
+      ],
     };
   }
 
@@ -267,6 +314,15 @@ export function metaFor(route: Route): PageMeta | null {
               ? `Operadores de apuestas deportivas, casinos online y marcas de iGaming en ${market.country.es}`
               : `Sports betting operators, online casinos and iGaming brands in ${market.country.en}`,
           },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: market.faqs[lang].map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
         },
         breadcrumbs([
           { name: CRUMB_HOME[lang], path: homePath(lang) },

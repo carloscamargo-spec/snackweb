@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLang, useAltPath, storeLangPref } from '../i18n';
 import type { Lang, L } from '../i18n';
-import { homePath, marketsPath } from '../routes';
+import { homePath, marketsPath, servicesPath } from '../routes';
 
 interface NavLink {
   href: string;
@@ -11,20 +11,20 @@ interface NavLink {
 
 // Section ids stay the same in both languages (they're not visible copy),
 // so anchors keep working across the two homes.
-const LINK_LABELS: { anchor?: string; markets?: true; num: string; label: L }[] = [
+const LINK_LABELS: { anchor?: string; page?: 'markets' | 'services'; num: string; label: L }[] = [
   { anchor: 'problema', num: '01', label: { es: 'Problema', en: 'Problem' } },
   { anchor: 'manifiesto', num: '02', label: { es: 'Manifiesto', en: 'Manifesto' } },
-  { anchor: 'verdad', num: '03', label: { es: 'Datos', en: 'Data' } },
+  { page: 'services', num: 'S&S', label: { es: 'Servicios', en: 'Services' } },
   { anchor: 'framework', num: '05', label: { es: 'Framework', en: 'Framework' } },
   { anchor: 'casos', num: '06', label: { es: 'Casos', en: 'Cases' } },
-  { markets: true, num: 'LATAM', label: { es: 'Mercados', en: 'Markets' } },
+  { page: 'markets', num: 'LATAM', label: { es: 'Mercados', en: 'Markets' } },
   { anchor: 'contacto', num: '07', label: { es: 'Hablemos', en: 'Let\'s talk' } },
 ];
 
 function linksFor(lang: Lang): NavLink[] {
   const home = homePath(lang);
   return LINK_LABELS.map((l) => ({
-    href: l.markets ? marketsPath(lang) : `${home}#${l.anchor}`,
+    href: l.page === 'markets' ? marketsPath(lang) : l.page === 'services' ? servicesPath(lang) : `${home}#${l.anchor}`,
     num: l.num,
     label: l.label[lang],
   }));

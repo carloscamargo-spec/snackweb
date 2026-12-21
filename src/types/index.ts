@@ -73,5 +73,7 @@ export interface Market {
   audience: L;
   regulation: L;
   approach: L<string[]>;
+  /** Short Q&As rendered on the market page and emitted as FAQPage JSON-LD. */
+  faqs: L<{ q: string; a: string }[]>;
   caseSlugs: string[];
 }
