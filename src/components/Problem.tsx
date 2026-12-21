@@ -36,9 +36,11 @@ export default function Problem() {
 
   return (
     <section id="problema" className="problem">
+      {/* bear-speaks.mp4 doesn't exist yet — empty src renders the yellow
+          fallback without 404ing on every visit. Set src when the video is ready. */}
       <MediaWithFallback
         className="problem-video"
-        src="/bear-speaks.mp4"
+        src=""
         fallbackBg="#e6fd31"
         fallbackLabel="bear-speaks.mp4 · placeholder"
       />

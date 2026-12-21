@@ -6,11 +6,13 @@ interface Props {
   fallbackBg: string;
   fallbackLabel: string;
   posterGradient?: string;
+  /** Still frame shown while the video loads — improves LCP on slow connections. */
+  poster?: string;
   loopFade?: boolean;
 }
 
 export default function MediaWithFallback({
-  src, className, fallbackBg, fallbackLabel, posterGradient, loopFade = false,
+  src, className, fallbackBg, fallbackLabel, posterGradient, poster, loopFade = false,
 }: Props) {
   const [ready, setReady] = useState(false);
   const [fading, setFading] = useState(false);
@@ -70,7 +72,9 @@ export default function MediaWithFallback({
     return () => video.removeEventListener('timeupdate', onTime);
   }, [loopFade]);
 
-  if (errored) {
+  // No src yet (asset pending): render the styled fallback without issuing
+  // a network request that would 404 on every page view.
+  if (errored || !src) {
     return (
       <div className={className} style={{
         background: fallbackBg, backgroundImage: posterGradient,
@@ -92,6 +96,7 @@ export default function MediaWithFallback({
         ref={videoRef}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 1 }}
         src={src}
+        poster={poster}
         autoPlay
         muted
         loop
