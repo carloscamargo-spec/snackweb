@@ -144,50 +144,6 @@ export const MARKETS: Market[] = [
     caseSlugs: ['yajuego-diversion-que-paga', 'luka-app'],
   },
   {
-    slug: 'argentina',
-    country: { es: 'Argentina', en: 'Argentina' },
-    countryCode: 'AR',
-    displayTitle: {
-      es: ['publicidad para casas de apuestas en', 'argentina.'],
-      en: ['advertising for betting operators in', 'argentina.'],
-    },
-    summary: {
-      es: 'Contenido y publicidad para operadores de apuestas e iGaming en Argentina: campañas para una de las audiencias más futboleras y exigentes del continente.',
-      en: 'Content and advertising for betting and iGaming operators in Argentina: campaigns for one of the most football-obsessed and demanding audiences on the continent.',
-    },
-    audience: {
-      es: 'El Superclásico, la Liga Profesional y la Selección campeona del mundo convierten cada fin de semana en conversación. La audiencia detecta al instante lo impostado: el humor y la autenticidad pesan más que el presupuesto.',
-      en: 'The Superclásico, the Liga Profesional and the world-champion national team turn every weekend into a conversation. The audience spots anything fake instantly: humor and authenticity weigh more than budget.',
-    },
-    regulation: {
-      es: 'El juego online se regula provincia por provincia, con licencias propias en jurisdicciones como Ciudad y Provincia de Buenos Aires, Córdoba o Santa Fe. A nivel nacional, la publicidad de apuestas online debe incluir advertencias obligatorias, y hay proyectos en el Congreso y en varias legislaturas para restringirla aún más.',
-      en: 'Online gaming is regulated province by province, with separate licenses in jurisdictions like Buenos Aires City and Province, Córdoba or Santa Fe. Nationally, online betting ads must carry mandatory warnings, and bills in Congress and several legislatures aim to restrict them further.',
-    },
-    approach: {
-      es: [
-        'Campañas adaptadas a cada jurisdicción donde el operador tiene licencia.',
-        'Contenido de entretenimiento y humor por encima de la promo directa.',
-        'Advertencias y mensajes de juego responsable integrados en la creatividad, no pegados al final.',
-      ],
-      en: [
-        'Campaigns tailored to each jurisdiction where the operator holds a license.',
-        'Entertainment and humor over direct promo.',
-        'Warnings and responsible gaming messages built into the creative, not tacked onto the end.',
-      ],
-    },
-    faqs: {
-      es: [
-        { q: '¿Cómo funciona la publicidad de apuestas en Argentina?', a: 'El juego online se regula provincia por provincia, con licencias separadas (CABA, PBA, Córdoba, Santa Fe). Adaptamos cada campaña a las jurisdicciones donde el operador tiene licencia, con las advertencias obligatorias integradas en la creatividad.' },
-        { q: '¿Qué tono funciona con la audiencia argentina?', a: 'Humor y autenticidad por encima del presupuesto: es una audiencia que detecta lo impostado al instante. Entretenimiento primero, promo después.' },
-      ],
-      en: [
-        { q: 'How does betting advertising work in Argentina?', a: 'Online gaming is regulated province by province, with separate licenses (Buenos Aires City and Province, Córdoba, Santa Fe). We tailor every campaign to the jurisdictions where the operator holds a license, with mandatory warnings built into the creative.' },
-        { q: 'What tone works with the Argentine audience?', a: 'Humor and authenticity over budget: this audience spots anything fake instantly. Entertainment first, promo second.' },
-      ],
-    },
-    caseSlugs: ['wplay-power', 'yajuego-diversion-que-paga'],
-  },
-  {
     slug: 'ecuador',
     country: { es: 'Ecuador', en: 'Ecuador' },
     countryCode: 'EC',

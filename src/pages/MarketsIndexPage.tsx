@@ -30,7 +30,7 @@ const COPY: Record<Lang, PageCopy> = {
     heroTagline: (
       <>
         <strong>Aterrizamos donde está tu audiencia.</strong> Contenido y publicidad para operadores de
-        apuestas e iGaming en Colombia, México, Perú, Argentina, Ecuador y Centroamérica.
+        apuestas e iGaming en Colombia, México, Perú, Ecuador y Centroamérica.
       </>
     ),
     countriesLabel: 'Países',
@@ -47,7 +47,7 @@ const COPY: Record<Lang, PageCopy> = {
     heroTagline: (
       <>
         <strong>We land where your audience is.</strong> Content and advertising for betting and
-        iGaming operators in Colombia, Mexico, Peru, Argentina, Ecuador and Central America.
+        iGaming operators in Colombia, Mexico, Peru, Ecuador and Central America.
       </>
     ),
     countriesLabel: 'Countries',
