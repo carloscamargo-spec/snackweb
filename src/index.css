@@ -843,3 +843,5 @@ video::-internal-media-controls-overflow-button {
   text-decoration: none; cursor: pointer; transition: background 200ms ease, color 200ms ease;
 }
 .article-body .share-btn:hover, .article-body .share-copy { background: var(--brand); border-color: var(--brand); color: #0a0a0a; }
+.article-body .share-btn { gap: 8px; }
+.article-body .share-icon { justify-content: center; width: 44px; padding: 0; }
