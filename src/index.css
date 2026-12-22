@@ -847,3 +847,17 @@ video::-internal-media-controls-overflow-button {
 .article-body .share-icon { justify-content: center; width: 44px; padding: 0; }
 /* On phones the copy button takes its own row so the four icons stay together. */
 @media (max-width: 560px) { .article-body .share-copy { flex: 1 0 100%; justify-content: center; } }
+
+/* ── Blue theme (blog) ───────────────────────────────────────────────────── */
+.theme-blue { --ink: #2b3378; --azure: #0278c2; --mist: #f0fea6; --sun: #ffed03; background: var(--ink); }
+.theme-blue .page-hero { background: var(--ink); }
+.theme-blue .hero-vignette {
+  background: linear-gradient(180deg, rgba(27,33,82,0.55) 0%, rgba(43,51,120,0.12) 32%, rgba(43,51,120,0.78) 68%, #2b3378 100%);
+}
+.theme-blue .hero-tagline, .theme-blue .hero-index, .theme-blue .hero-index span, .theme-blue .page-crumbs { color: rgba(255,255,255,0.9); }
+.theme-blue .article-body { color: rgba(255,255,255,0.93); }
+.theme-blue .article-body h2 em, .theme-blue .page-hero-title em, .theme-blue .page-more-title em { color: var(--mist); }
+.theme-blue .article-body h3, .theme-blue .article-body .article-about, .theme-blue .article-body .article-sources, .theme-blue .page-more-client { color: rgba(255,255,255,0.82); }
+.theme-blue .article-body .article-about, .theme-blue .page-more-list a, .theme-blue .page-more-list li:last-child a { border-color: rgba(255,255,255,0.3); }
+.theme-blue .section { background: transparent; }
+.light-leak { height: clamp(200px, 34vh, 340px); background: linear-gradient(180deg, #2b3378 0%, #0278c2 36%, #f0fea6 68%, #ffed03 100%); }

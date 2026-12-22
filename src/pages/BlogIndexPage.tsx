@@ -20,7 +20,7 @@ export default function BlogIndexPage() {
   return (
     <>
       <Nav />
-      <main>
+      <main className="theme-blue">
         <PageHero
           image="/bear-parachute.webp"
           imagePosition="center 30%"
@@ -42,6 +42,7 @@ export default function BlogIndexPage() {
             ))}
           </ul>
         </section>
+        <div className="light-leak" aria-hidden="true" />
       </main>
       <Footer />
       <BearMascot />
