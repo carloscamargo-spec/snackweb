@@ -120,10 +120,16 @@ a { color: inherit; text-decoration: none; }
   display: none; font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--neutral-400); white-space: nowrap;
 }
-@media (min-width: 1080px) { .nav-links { display: flex; } .nav-clock { display: inline; } }
-@media (min-width: 880px) and (max-width: 1079.98px) { .nav-links { display: flex; gap: 16px; font-size: 12px; } }
-/* Seven links plus the clock: tighten the gap until there is room for 36px. */
-@media (min-width: 1080px) and (max-width: 1399.98px) { .nav-links { gap: 22px; } }
+/* What the bar shows grows with the space there is: labels first, then the social
+   icons, then the section numbers, and the clock last. Checked with eight links. */
+.nav-num { display: none; }
+@media (min-width: 880px) {
+  .nav-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .nav-links { display: flex; gap: clamp(12px, 1.7vw, 28px); font-size: 13px; }
+}
+@media (min-width: 880px) and (max-width: 1019.98px) { .nav-cta .nav-social { display: none; } }
+@media (min-width: 1540px) { .nav-num { display: inline; } .nav-links { gap: 22px; font-size: 13.5px; } }
+@media (min-width: 1780px) { .nav-clock { display: inline; } }
 
 /* ── Hamburger button ── */
 .nav-burger {
