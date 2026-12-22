@@ -28,7 +28,7 @@ export default function ArticlePage({ article }: { article: Article }) {
   return (
     <>
       <Nav />
-      <main className="theme-blue">
+      <main>
         <PageHero
           image="/bear-parachute.webp"
           imagePosition="center 30%"
@@ -49,7 +49,6 @@ export default function ArticlePage({ article }: { article: Article }) {
             ))}
           </ul>
         </article>
-        <div className="light-leak" aria-hidden="true" />
       </main>
       <Footer />
     </>
