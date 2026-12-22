@@ -845,3 +845,5 @@ video::-internal-media-controls-overflow-button {
 .article-body .share-btn:hover, .article-body .share-copy { background: var(--brand); border-color: var(--brand); color: #0a0a0a; }
 .article-body .share-btn { gap: 8px; }
 .article-body .share-icon { justify-content: center; width: 44px; padding: 0; }
+/* On phones the copy button takes its own row so the four icons stay together. */
+@media (max-width: 560px) { .article-body .share-copy { flex: 1 0 100%; justify-content: center; } }
