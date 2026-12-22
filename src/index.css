@@ -123,6 +123,9 @@ a { color: inherit; text-decoration: none; }
 /* What the bar shows grows with the space there is: labels first, then the social
    icons, then the section numbers, and the clock last. Checked with eight links. */
 .nav-num { display: none; }
+/* Without the links the bar is two columns, so the controls reach the right edge. */
+@media (max-width: 879.98px) { .nav-inner { grid-template-columns: auto minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 379.98px) { .nav-cta .nav-social { display: none; } }
 @media (min-width: 880px) {
   .nav-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
   .nav-links { display: flex; gap: clamp(12px, 1.7vw, 28px); font-size: 13px; }
