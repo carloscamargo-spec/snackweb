@@ -833,3 +833,13 @@ video::-internal-media-controls-overflow-button {
 @media (max-width: 1700px) { .nav-clock { display: none; } }
 @media (min-width: 901px) and (max-width: 1400px) { .nav-links { gap: 16px; } .nav-links a { font-size: 11px; white-space: nowrap; } }
 @media (min-width: 901px) and (max-width: 1500px) { .nav-cta .nav-social { display: none; } }
+
+/* ── Article share links ─────────────────────────────────────────────────── */
+.share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.article-body .share-btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
+  background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: background 200ms ease, color 200ms ease;
+}
+.article-body .share-btn:hover, .article-body .share-copy { background: var(--brand); border-color: var(--brand); color: #0a0a0a; }
