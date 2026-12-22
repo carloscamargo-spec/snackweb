@@ -835,10 +835,6 @@ video::-internal-media-controls-overflow-button {
 .article-body .article-about { margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--neutral-700); font-size: 0.85em; color: var(--neutral-300); }
 .article-body .article-sources { font-size: 0.82em; gap: 8px; color: var(--neutral-300); }
 
-/* The nav carries eight links; below this width the clock pushed the social icons off screen. */
-@media (max-width: 1700px) { .nav-clock { display: none; } }
-@media (min-width: 901px) and (max-width: 1400px) { .nav-links { gap: 16px; } .nav-links a { font-size: 11px; white-space: nowrap; } }
-@media (min-width: 901px) and (max-width: 1500px) { .nav-cta .nav-social { display: none; } }
 
 /* ── Article share links ─────────────────────────────────────────────────── */
 .share-row { display: flex; flex-wrap: wrap; gap: 10px; }
