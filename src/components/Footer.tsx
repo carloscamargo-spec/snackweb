@@ -1,6 +1,6 @@
 import { useLang, useAltPath, storeLangPref } from '../i18n';
 import type { Lang } from '../i18n';
-import { homePath, casesPath, marketsPath, servicesPath } from '../routes';
+import { blogPath, homePath, casesPath, marketsPath, servicesPath } from '../routes';
 
 interface FooterCopy {
   manifestoKey: string;
@@ -88,6 +88,7 @@ export default function Footer() {
           <a className="val" href={`${home}#framework`}>{t.framework}</a>
           <a className="val" href={casesPath(lang)}>{t.cases}</a>
           <a className="val" href={marketsPath(lang)}>{t.markets}</a>
+          <a className="val" href={blogPath(lang)}>Blog</a>
           <a className="val" href={`${home}#contacto`}>{t.talk}</a>
         </div>
         <div className="footer-col col-4">

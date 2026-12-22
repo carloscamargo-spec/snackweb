@@ -807,3 +807,28 @@ video::-internal-media-controls-overflow-button {
 }
 .market-faq[open] summary::after { content: '−'; }
 .market-faq > p { margin: 0 0 16px; color: var(--neutral-300, rgba(255,255,255,0.72)); }
+
+/* ── Blog article ────────────────────────────────────────────────────────── */
+.article-body {
+  max-width: calc(64ch + 2 * var(--page-pad)); margin: 0 auto;
+  padding: clamp(56px, 9vh, 110px) var(--page-pad);
+  font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.65; color: rgba(255,255,255,0.86);
+}
+.article-body > p { margin: 0 0 1.25em; }
+.article-body h2 {
+  margin: 2.2em 0 0.7em; font-size: var(--fs-h2); font-weight: 900;
+  letter-spacing: -0.035em; line-height: 1.05; color: #fff;
+}
+.article-body h2 em { font-style: italic; color: var(--brand); }
+.article-body h3 { margin: 2.2em 0 0.8em; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--neutral-400); }
+.article-body a { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 4px; }
+.article-body a:hover { color: var(--brand); }
+.article-body ul { list-style: none; margin: 0 0 1.25em; padding: 0; display: grid; gap: 14px; }
+.article-body li { position: relative; padding-left: 28px; }
+.article-body li::before { content: '→'; position: absolute; left: 0; color: var(--brand); }
+.article-body .article-about { margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--neutral-700); font-size: 0.85em; color: var(--neutral-300); }
+.article-body .article-sources { font-size: 0.82em; gap: 8px; color: var(--neutral-300); }
+
+/* The nav carries eight links; below this width the clock pushed the social icons off screen. */
+@media (max-width: 1500px) { .nav-clock { display: none; } }
+@media (min-width: 901px) and (max-width: 1400px) { .nav-links { gap: 16px; } .nav-links a { font-size: 11px; white-space: nowrap; } }
