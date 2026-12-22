@@ -27,3 +27,15 @@
   for = "/og-image.jpg"
   [headers.values]
     Cross-Origin-Resource-Policy = "cross-origin"
+
+# Argentina market pages withdrawn: Law 27.834 bans online betting advertising there
+# from 22 Dec 2026. Temporary (302) so the pages can return if the rules change.
+[[redirects]]
+  from = "/mercados/argentina/*"
+  to = "/mercados/"
+  status = 302
+
+[[redirects]]
+  from = "/en/markets/argentina/*"
+  to = "/en/markets/"
+  status = 302

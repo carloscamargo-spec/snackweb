@@ -249,8 +249,8 @@ export function metaFor(route: Route): PageMeta | null {
         ? 'Agencia de publicidad para casas de apuestas en LATAM | Snack & Soda'
         : 'Advertising agency for betting operators in LATAM | Snack & Soda',
       description: es
-        ? 'Publicidad y contenido para casas de apuestas e iGaming en Colombia, México, Perú, Argentina, Ecuador, El Salvador y Honduras.'
-        : 'Advertising and content for betting operators and iGaming in Colombia, Mexico, Peru, Argentina, Ecuador, El Salvador and Honduras.',
+        ? 'Publicidad y contenido para casas de apuestas e iGaming en Colombia, México, Perú, Ecuador, El Salvador y Honduras.'
+        : 'Advertising and content for betting operators and iGaming in Colombia, Mexico, Peru, Ecuador, El Salvador and Honduras.',
       canonical: `${SITE_URL}${marketsPath(lang)}`,
       ogType: 'website',
       jsonLd: [
