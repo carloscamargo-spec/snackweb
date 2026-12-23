@@ -12,6 +12,7 @@ const COPY: Record<Lang, { label: string; title: JSX.Element }> = {
   },
 };
 
+// On the English site the player opens with English captions turned on.
 export default function VideoEmbed() {
   const lang = useLang();
   const t = COPY[lang];
@@ -31,7 +32,7 @@ export default function VideoEmbed() {
       </div>
       <div className="embed-frame reveal" style={{ marginTop: 18 }}>
         <iframe
-          src="https://www.youtube.com/embed/Ncrsi9qwafE?rel=0&enablejsapi=1&autoplay=0&modestbranding=1&showinfo=0&iv_load_policy=3&color=white"
+          src={`https://www.youtube.com/embed/Ncrsi9qwafE?rel=0&enablejsapi=1&autoplay=0&modestbranding=1&showinfo=0&iv_load_policy=3&color=white${lang === 'en' ? '&cc_load_policy=1&cc_lang_pref=en&hl=en' : ''}`}
           title="Snack & Soda Manifesto"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen

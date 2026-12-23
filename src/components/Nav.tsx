@@ -102,7 +102,7 @@ export default function Nav() {
             <img src="/logo-snack-and-soda-white.png" alt="Snack and Soda" />
           </a>
           <nav className="nav-links" aria-label="Main">
-            {links.map(l => <a key={l.href} href={l.href}>{l.num} — {l.label}</a>)}
+            {links.map(l => <a key={l.href} href={l.href}><span className="nav-num">{l.num} — </span>{l.label}</a>)}
           </nav>
           <div className="nav-cta">
             <a
