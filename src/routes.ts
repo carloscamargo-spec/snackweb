@@ -1,5 +1,7 @@
 import { CASE_STUDIES, findCaseStudy } from './data/caseStudies';
 import { MARKETS, findMarket } from './data/markets';
+import { ARTICLES, findArticle } from './data/articles';
+import type { Article } from './data/articles';
 import type { Lang } from './i18n';
 import { LANGS, DEFAULT_LANG } from './i18n';
 import type { CaseStudy, CaseVideo, Market } from './types';
@@ -14,6 +16,8 @@ export type Route =
   | { kind: 'case'; path: string; lang: Lang; study: CaseStudy }
   | { kind: 'markets'; path: string; lang: Lang }
   | { kind: 'market'; path: string; lang: Lang; market: Market }
+  | { kind: 'blog'; path: string; lang: Lang }
+  | { kind: 'article'; path: string; lang: Lang; article: Article }
   | { kind: 'not-found'; path: string; lang: Lang };
 
 export interface PageMeta {
@@ -50,6 +54,8 @@ export const marketsPath = (lang: Lang): string =>
 export const marketPath = (slug: string, lang: Lang): string => `${marketsPath(lang)}${slug}/`;
 export const servicesPath = (lang: Lang): string =>
   lang === 'es' ? `/${SEGMENTS.es.services}/` : `/en/${SEGMENTS.en.services}/`;
+export const blogPath = (lang: Lang): string => (lang === 'es' ? '/blog/' : '/en/blog/');
+export const articlePath = (slug: string, lang: Lang): string => `${blogPath(lang)}${slug}/`;
 
 // Every URL the build prerenders, in sitemap order.
 const pathsFor = (lang: Lang): string[] => [
@@ -59,6 +65,8 @@ const pathsFor = (lang: Lang): string[] => [
   ...CASE_STUDIES.map((c) => casePath(c.slug, lang)),
   marketsPath(lang),
   ...MARKETS.map((m) => marketPath(m.slug, lang)),
+  blogPath(lang),
+  ...ARTICLES.map((a) => articlePath(a.slug, lang)),
 ];
 export const PRERENDER_PATHS: string[] = [...pathsFor('es'), ...pathsFor('en')];
 
@@ -76,6 +84,12 @@ export function resolveRoute(pathname: string): Route {
   if (path === `/${seg.services}`) return { kind: 'services', path: servicesPath(lang), lang };
   if (path === `/${seg.cases}`) return { kind: 'cases', path: casesPath(lang), lang };
   if (path === `/${seg.markets}`) return { kind: 'markets', path: marketsPath(lang), lang };
+
+  if (path === '/blog') return { kind: 'blog', path: blogPath(lang), lang };
+
+  const articleMatch = path.match(/^\/blog\/([a-z0-9-]+)$/);
+  const article = articleMatch ? findArticle(articleMatch[1]) : undefined;
+  if (article) return { kind: 'article', path: articlePath(article.slug, lang), lang, article };
 
   const caseMatch = path.match(new RegExp(`^/${seg.cases}/([a-z0-9-]+)$`));
   const study = caseMatch ? findCaseStudy(caseMatch[1]) : undefined;
@@ -101,6 +115,10 @@ export function pathInLang(route: Route, lang: Lang): string {
       return marketsPath(lang);
     case 'market':
       return marketPath(route.market.slug, lang);
+    case 'blog':
+      return blogPath(lang);
+    case 'article':
+      return articlePath(route.article.slug, lang);
     default:
       return homePath(lang);
   }
@@ -162,6 +180,55 @@ export function metaFor(route: Route): PageMeta | null {
       canonical: `${SITE_URL}${homePath('en')}`,
       ogType: 'website',
       jsonLd: [],
+    };
+  }
+
+  if (route.kind === 'blog') {
+    const es = lang === 'es';
+    return {
+      title: es ? 'Blog: apuestas, gaming y entretenimiento | Snack & Soda' : 'Blog: betting, gaming and entertainment | Snack & Soda',
+      description: es
+        ? 'Ideas y análisis sobre apuestas, gaming y entretenimiento en Latinoamérica, de la agencia de contenido Snack & Soda.'
+        : 'Ideas and analysis on betting, gaming and entertainment in Latin America, from content agency Snack & Soda.',
+      canonical: `${SITE_URL}${blogPath(lang)}`,
+      ogType: 'website',
+      jsonLd: [
+        breadcrumbs([
+          { name: CRUMB_HOME[lang], path: homePath(lang) },
+          { name: 'Blog', path: blogPath(lang) },
+        ]),
+      ],
+    };
+  }
+
+  if (route.kind === 'article') {
+    const { article } = route;
+    const url = `${SITE_URL}${articlePath(article.slug, lang)}`;
+    return {
+      title: `${article.title[lang]} | Snack & Soda`,
+      description: article.description[lang],
+      canonical: url,
+      ogType: 'article',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          '@id': `${url}#article`,
+          headline: article.title[lang],
+          description: article.description[lang],
+          datePublished: article.published,
+          inLanguage: lang,
+          image: `${SITE_URL}/og-image.jpg`,
+          mainEntityOfPage: url,
+          author: { '@type': 'Organization', '@id': ORG_ID, name: 'Snack & Soda', url: SITE_URL },
+          publisher: { '@id': ORG_ID },
+        },
+        breadcrumbs([
+          { name: CRUMB_HOME[lang], path: homePath(lang) },
+          { name: 'Blog', path: blogPath(lang) },
+          { name: article.title[lang], path: articlePath(article.slug, lang) },
+        ]),
+      ],
     };
   }
 

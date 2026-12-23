@@ -120,10 +120,19 @@ a { color: inherit; text-decoration: none; }
   display: none; font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--neutral-400); white-space: nowrap;
 }
-@media (min-width: 1080px) { .nav-links { display: flex; } .nav-clock { display: inline; } }
-@media (min-width: 880px) and (max-width: 1079.98px) { .nav-links { display: flex; gap: 16px; font-size: 12px; } }
-/* Seven links plus the clock: tighten the gap until there is room for 36px. */
-@media (min-width: 1080px) and (max-width: 1399.98px) { .nav-links { gap: 22px; } }
+/* What the bar shows grows with the space there is: labels first, then the social
+   icons, then the section numbers, and the clock last. Checked with eight links. */
+.nav-num { display: none; }
+/* Without the links the bar is two columns, so the controls reach the right edge. */
+@media (max-width: 879.98px) { .nav-inner { grid-template-columns: auto minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 379.98px) { .nav-cta .nav-social { display: none; } }
+@media (min-width: 880px) {
+  .nav-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .nav-links { display: flex; gap: clamp(12px, 1.7vw, 28px); font-size: 13px; }
+}
+@media (min-width: 880px) and (max-width: 1019.98px) { .nav-cta .nav-social { display: none; } }
+@media (min-width: 1540px) { .nav-num { display: inline; } .nav-links { gap: 22px; font-size: 13.5px; } }
+@media (min-width: 1780px) { .nav-clock { display: inline; } }
 
 /* ── Hamburger button ── */
 .nav-burger {
@@ -807,3 +816,39 @@ video::-internal-media-controls-overflow-button {
 }
 .market-faq[open] summary::after { content: '−'; }
 .market-faq > p { margin: 0 0 16px; color: var(--neutral-300, rgba(255,255,255,0.72)); }
+
+/* ── Blog article ────────────────────────────────────────────────────────── */
+.article-body {
+  max-width: calc(64ch + 2 * var(--page-pad)); margin: 0 auto;
+  padding: clamp(56px, 9vh, 110px) var(--page-pad);
+  font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.65; color: rgba(255,255,255,0.86);
+}
+.article-body > p { margin: 0 0 1.25em; }
+.article-body h2 {
+  margin: 2.2em 0 0.7em; font-size: var(--fs-h2); font-weight: 900;
+  letter-spacing: -0.035em; line-height: 1.05; color: #fff;
+}
+.article-body h2 em { font-style: italic; color: var(--brand); }
+.article-body h3 { margin: 2.2em 0 0.8em; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--neutral-400); }
+.article-body a { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 4px; }
+.article-body a:hover { color: var(--brand); }
+.article-body ul { list-style: none; margin: 0 0 1.25em; padding: 0; display: grid; gap: 14px; }
+.article-body li { position: relative; padding-left: 28px; }
+.article-body li::before { content: '→'; position: absolute; left: 0; color: var(--brand); }
+.article-body .article-about { margin-top: 2.6em; padding-top: 1.4em; border-top: 1px solid var(--neutral-700); font-size: 0.85em; color: var(--neutral-300); }
+.article-body .article-sources { font-size: 0.82em; gap: 8px; color: var(--neutral-300); }
+
+
+/* ── Article share links ─────────────────────────────────────────────────── */
+.share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.article-body .share-btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
+  background: none; color: #fff; font: inherit; font-size: 14px; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: background 200ms ease, color 200ms ease;
+}
+.article-body .share-btn:hover, .article-body .share-copy { background: var(--brand); border-color: var(--brand); color: #0a0a0a; }
+.article-body .share-btn { gap: 8px; }
+.article-body .share-icon { justify-content: center; width: 44px; padding: 0; }
+/* On phones the copy button takes its own row so the four icons stay together. */
+@media (max-width: 560px) { .article-body .share-copy { flex: 1 0 100%; justify-content: center; } }

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLang, useAltPath, storeLangPref } from '../i18n';
 import type { Lang, L } from '../i18n';
-import { homePath, marketsPath, servicesPath } from '../routes';
+import { blogPath, homePath, marketsPath, servicesPath } from '../routes';
 
 interface NavLink {
   href: string;
@@ -11,20 +11,21 @@ interface NavLink {
 
 // Section ids stay the same in both languages (they're not visible copy),
 // so anchors keep working across the two homes.
-const LINK_LABELS: { anchor?: string; page?: 'markets' | 'services'; num: string; label: L }[] = [
+const LINK_LABELS: { anchor?: string; page?: 'markets' | 'services' | 'blog'; num: string; label: L }[] = [
   { anchor: 'problema', num: '01', label: { es: 'Problema', en: 'Problem' } },
   { anchor: 'manifiesto', num: '02', label: { es: 'Manifiesto', en: 'Manifesto' } },
   { page: 'services', num: 'S&S', label: { es: 'Servicios', en: 'Services' } },
   { anchor: 'framework', num: '05', label: { es: 'Framework', en: 'Framework' } },
   { anchor: 'casos', num: '06', label: { es: 'Casos', en: 'Cases' } },
   { page: 'markets', num: 'LATAM', label: { es: 'Mercados', en: 'Markets' } },
+  { page: 'blog', num: 'S&S', label: { es: 'Blog', en: 'Blog' } },
   { anchor: 'contacto', num: '07', label: { es: 'Hablemos', en: 'Let\'s talk' } },
 ];
 
 function linksFor(lang: Lang): NavLink[] {
   const home = homePath(lang);
   return LINK_LABELS.map((l) => ({
-    href: l.page === 'markets' ? marketsPath(lang) : l.page === 'services' ? servicesPath(lang) : `${home}#${l.anchor}`,
+    href: l.page === 'markets' ? marketsPath(lang) : l.page === 'services' ? servicesPath(lang) : l.page === 'blog' ? blogPath(lang) : `${home}#${l.anchor}`,
     num: l.num,
     label: l.label[lang],
   }));
@@ -102,7 +103,7 @@ export default function Nav() {
             <img src="/logo-snack-and-soda-white.png" alt="Snack and Soda" />
           </a>
           <nav className="nav-links" aria-label="Main">
-            {links.map(l => <a key={l.href} href={l.href}>{l.num} — {l.label}</a>)}
+            {links.map(l => <a key={l.href} href={l.href}><span className="nav-num">{l.num} — </span>{l.label}</a>)}
           </nav>
           <div className="nav-cta">
             <a
